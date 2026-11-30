@@ -88,16 +88,26 @@ a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 
 .section{padding-block:110px}
 @media(max-width:640px){.section{padding-block:70px}}
-.split{display:flex;gap:80px}.aside{flex:0 0 340px}.main{flex:1;min-width:0}
-@media(max-width:1024px){.split{gap:40px;flex-direction:column}.aside{flex-basis:auto}}
-.aside .mark{width:70px;height:98px;margin-bottom:24px}
-.aside p{margin-top:18px;font-size:17px;line-height:1.6}
-.row{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center;padding:30px 0;border-top:1px solid var(--line)}
-.row:last-child{border-bottom:1px solid var(--line)}
-.row:hover{background:#f5f8fb}
-.row b{font-family:var(--font-head);font-size:15px;color:var(--red)}
-.row h3{font-size:24px}.row p{font-size:16px;line-height:1.55}
-@media(max-width:700px){.row{grid-template-columns:44px 1fr;gap:6px 16px}.row p{grid-column:2}}
+.svc-head{display:flex;gap:28px;align-items:center;max-width:760px}
+.svc-head .mark{flex:none;width:70px;height:98px}
+.svc-head p{margin-top:14px;font-size:17px;line-height:1.6}
+.svc-group{margin:56px 0 20px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.svc-feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.svc-feat{background:var(--panel);border-radius:12px;padding:36px}
+.svc-feat h3{font-size:26px;margin-top:6px}
+.svc-feat p{margin-top:12px;font-size:16px;line-height:1.55}
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 48px}
+.svc-card{padding:28px 0;border-top:1px solid var(--line)}
+.svc-card h3{font-size:22px;margin-top:6px}
+.svc-card p{margin-top:10px;font-size:16px;line-height:1.55}
+.svc-feat b,.svc-card b{font-family:var(--font-head);font-size:15px;color:var(--red)}
+.svc-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.svc-list li{font-size:15px;line-height:1.5;padding-left:16px;position:relative}
+.svc-list li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--orange)}
+.svc-list strong{color:var(--navy);font-weight:600}
+.svc-feat .svc-note{margin-top:16px;font-size:15px;font-weight:600;color:var(--navy)}
+@media(max-width:900px){.svc-feats,.svc-grid{grid-template-columns:1fr}.svc-feat{padding:28px 24px}}
+@media(max-width:560px){.svc-head{flex-direction:column;align-items:flex-start;gap:20px}}
 .ai{background:var(--panel)}
 .ai .lede{margin-top:22px;max-width:720px}
 .ai-steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
@@ -136,7 +146,14 @@ a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .about .industries{margin-top:16px;font-size:16px;color:var(--muted)}
 .contact{background:var(--navy);color:var(--on-navy);text-align:center;position:relative;overflow:hidden}
 .contact h2{color:#fff}
-.contact .lede{margin:22px auto 36px;max-width:560px}
+.contact .lede{margin:0 auto 36px;max-width:560px}
+.contact h2{margin-bottom:40px}
+.start{list-style:none;margin:0 auto 48px;padding:0;max-width:900px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;text-align:left}
+.start li{padding-top:18px;border-top:2px solid #3f6590}
+.start b{font-family:var(--font-head);font-size:15px;color:var(--yellow)}
+.start h3{font-size:20px;margin-top:6px;color:#fff}
+.start p{margin-top:6px;font-size:15px;line-height:1.55}
+@media(max-width:760px){.start{grid-template-columns:1fr;gap:20px}}
 .cform{max-width:640px;margin:0 auto;text-align:left;display:grid;gap:18px}
 .cform__row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:560px){.cform__row{grid-template-columns:1fr}}
@@ -199,19 +216,85 @@ footer a{color:#8fa4bc;text-decoration:underline}footer a:hover{color:var(--yell
 
 <main>
 <section class="section" id="services">
-  <div class="container split">
-    <div class="aside">
+  <div class="container">
+    <div class="svc-head">
       <svg class="mark" role="img" aria-label="Validus mark"><use href="#mark-o"/></svg>
-      <h2 class="h2">How Validus can help</h2>
-      <p>Six ways to work together, from a two-week assessment to ongoing fractional leadership.</p>
+      <div>
+        <h2 class="h2">How Validus can help</h2>
+        <p>Six ways to work together, from a two-week assessment to ongoing fractional leadership.</p>
+      </div>
     </div>
-    <div class="main">
-      <div class="row"><b>01</b><h3>Fractional CTO &amp; Advisory</h3><p>Senior technical leadership without a full-time hire: technology direction, Azure roadmaps you can act on, team structure and hiring, and practical guidance on bringing AI into your engineering team.</p></div>
-      <div class="row"><b>02</b><h3>Technical Assessments</h3><p>A focused review of your code, architecture, security and dependencies, usually in two to three weeks. You get a clear picture of where things stand and a prioritized plan, with estimates and the skills needed to carry it out.</p></div>
-      <div class="row"><b>03</b><h3>Architecture &amp; Design</h3><p>Secure, resilient, cloud-native designs on Azure, including microservices and event-driven systems, sized to your team, budget and compliance needs.</p></div>
-      <div class="row"><b>04</b><h3>Team Enablement</h3><p>DevOps practices, workshops and mentoring that speed delivery and raise your engineers' skills, including how to use AI coding tools without lowering the bar on quality.</p></div>
-      <div class="row"><b>05</b><h3>Modernization</h3><p>Step-by-step migration to Azure that keeps the business running — modernizing what you have instead of risking a full rewrite.</p></div>
-      <div class="row"><b>06</b><h3>Custom Development</h3><p>Well-built, well-tested .NET and Azure software, backed by decades of shipping it and now delivered with AI-assisted development and the same testing and review discipline.</p></div>
+    <h3 class="svc-group">Where most engagements start</h3>
+    <div class="svc-feats">
+      <article class="svc-feat">
+        <b>01</b>
+        <h3>Fractional CTO &amp; Advisory</h3>
+        <p>Senior technical leadership without a full-time hire, for companies without a senior technical leader, non-technical founders and CEOs, or teams that have lost their CTO or architect.</p>
+        <ul class="svc-list">
+          <li><strong>Technology direction:</strong> Azure roadmaps you can act on, plus build-or-buy and vendor decisions.</li>
+          <li><strong>Team structure and hiring:</strong> shaping the team, defining roles and interviewing candidates.</li>
+          <li><strong>A technical voice in leadership:</strong> keeping business plans and technology plans lined up.</li>
+          <li><strong>AI in engineering:</strong> practical guidance on bringing AI into your engineering team.</li>
+        </ul>
+        <p class="svc-note">Usually a set number of days each month, on a monthly retainer.</p>
+      </article>
+      <article class="svc-feat">
+        <b>02</b>
+        <h3>Technical Assessments</h3>
+        <p>A focused review of your code, architecture, security and dependencies, usually in two to three weeks. You get a clear picture of where things stand and a prioritized plan, with estimates and the skills needed to carry it out.</p>
+        <ul class="svc-list">
+          <li><strong>Code and dependency health check:</strong> vulnerable and outdated packages, build and test gaps, and a prioritized fix plan.</li>
+          <li><strong>Azure architecture and security review:</strong> Landing Zone setup, Entra ID and identity, secrets, network exposure and wasted spend.</li>
+          <li><strong>Modernization readiness:</strong> what to migrate, what to rebuild and in what order, without stopping the business.</li>
+          <li><strong>AI readiness for engineering teams:</strong> which tools to use, what code and data they can see, review habits and a rollout plan.</li>
+        </ul>
+      </article>
+    </div>
+    <h3 class="svc-group">Design, delivery and team support</h3>
+    <div class="svc-grid">
+      <article class="svc-card">
+        <b>03</b>
+        <h3>Architecture &amp; Design</h3>
+        <p>Secure, resilient, cloud-native designs on Azure, sized to your team, budget and compliance needs.</p>
+        <ul class="svc-list">
+          <li><strong>Multi-tenant SaaS:</strong> tenant isolation, permissions and audit trails designed in from the start.</li>
+          <li><strong>Identity and access:</strong> Entra ID sign-in, role-based permissions and one consistent approach to authentication across systems.</li>
+          <li><strong>APIs and integration:</strong> event-driven and serverless designs with Azure Functions, and consolidating overlapping APIs.</li>
+          <li><strong>Infrastructure as code:</strong> repeatable Azure environments defined in Bicep or Terraform.</li>
+        </ul>
+      </article>
+      <article class="svc-card">
+        <b>04</b>
+        <h3>Team Enablement</h3>
+        <p>DevOps practices, workshops and mentoring that speed delivery and raise your engineers’ skills.</p>
+        <ul class="svc-list">
+          <li><strong>AI-assisted development:</strong> workshops and coaching on using AI coding tools without lowering the bar on quality.</li>
+          <li><strong>DevOps and delivery:</strong> build and release pipelines in Azure DevOps or GitHub, so shipping becomes routine.</li>
+          <li><strong>Engineering practices:</strong> code review habits, automated testing and keeping dependencies current.</li>
+          <li><strong>Mentoring:</strong> for developers at every level, from career changers to senior engineers.</li>
+        </ul>
+      </article>
+      <article class="svc-card">
+        <b>05</b>
+        <h3>Modernization</h3>
+        <p>Step-by-step migration to Azure that keeps the business running — modernizing what you have instead of risking a full rewrite.</p>
+        <ul class="svc-list">
+          <li><strong>Moving to Azure:</strong> Landing Zone migrations that keep the application team moving.</li>
+          <li><strong>Upgrading .NET:</strong> moving older .NET Framework applications to modern .NET.</li>
+          <li><strong>Retiring legacy systems in stages:</strong> replacing an old system piece by piece while the business keeps using it.</li>
+          <li><strong>Getting current:</strong> bringing out-of-date frameworks and packages up to date, and keeping them there.</li>
+        </ul>
+      </article>
+      <article class="svc-card">
+        <b>06</b>
+        <h3>Custom Development</h3>
+        <p>Well-built, well-tested .NET and Azure software, backed by decades of shipping it and now delivered with AI-assisted development and the same testing and review discipline.</p>
+        <ul class="svc-list">
+          <li><strong>SaaS products:</strong> multi-tenant web applications with security built in.</li>
+          <li><strong>APIs and integrations:</strong> Azure Functions and .NET services that connect your systems.</li>
+          <li><strong>Business applications:</strong> the systems people rely on every day, like claims management and reporting.</li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
@@ -300,6 +383,11 @@ footer a{color:#8fa4bc;text-decoration:underline}footer a:hover{color:var(--yell
   <div class="container">
     <div class="eyebrow" style="color:var(--yellow)">Contact</div>
     <h2 class="h2">Let’s talk about what you’re building.</h2>
+    <ol class="start">
+      <li><b>01</b><h3>Intro call</h3><p>A free call to talk through the problem and whether Validus is the right fit.</p></li>
+      <li><b>02</b><h3>A defined first step</h3><p>Usually an assessment or another well-scoped piece of work, with a clear timeline.</p></li>
+      <li><b>03</b><h3>Ongoing work</h3><p>If it makes sense, fractional leadership on a monthly retainer, or hands-on delivery.</p></li>
+    </ol>
     <p class="lede">Send a short note about your project or challenge. You’ll hear back from Michael, not a ticket queue — usually within one business day.</p>
     <form class="cform" id="cform" action="https://formspree.io/f/xnpjjpvq" method="POST">
       <div class="cform__row">
